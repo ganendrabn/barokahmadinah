@@ -20,7 +20,7 @@ html{scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){@view-transition{navigation:none}html{scroll-behavior:auto}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Amiri&amp;family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&amp;family=Jost:wght@200;300;400;500;600&amp;family=Montserrat:wght@300;400;500;600&amp;family=Poppins:wght@300;400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri&amp;family=Montserrat:wght@300;400;500;600&amp;family=Poppins:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#F6F1EA}*{box-sizing:border-box}a{color:#7A1F31}a:hover{color:#1E0A10}
 .cta{transition:filter .2s,transform .2s}.cta:hover{filter:brightness(1.12);transform:translateY(-1px)}
@@ -41,7 +41,7 @@ body{margin:0;background:#F6F1EA}*{box-sizing:border-box}a{color:#7A1F31}a:hover
 <style>@media(max-width:820px){.grow{clip-path:none!important;animation:none!important}.grow>div:first-of-type{background:linear-gradient(180deg,rgba(30,10,16,.1) 15%,rgba(30,10,16,.94) 72%)!important}.qtx{left:22px!important;right:22px!important;bottom:28px!important;max-width:none!important}}@media(max-width:820px){#tentang .up{max-width:none!important}#tentang{padding-top:96px!important;padding-bottom:96px!important;min-height:0!important}}</style>
 <style>
 /* buttons: soft-square, slightly translucent (ref: Primero) */
-.btn{display:inline-flex;align-items:center;gap:14px;padding:6px 6px 6px 20px;min-height:50px;border-radius:12px;background:rgba(246,241,234,.94);color:#1E0A10;text-decoration:none;font:500 15px Poppins,Jost,system-ui,sans-serif;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background .25s,transform .25s}
+.btn{display:inline-flex;align-items:center;gap:14px;padding:6px 6px 6px 20px;min-height:50px;border-radius:12px;background:rgba(246,241,234,.94);color:#1E0A10;text-decoration:none;font:500 15px Poppins,Poppins,system-ui,sans-serif;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background .25s,transform .25s}
 .btn:hover{background:#FFFFFF;transform:translateY(-1px)}
 .btn-i{width:38px;height:38px;border-radius:8px;background:#7A1F31;color:#FFFFFF;display:inline-grid;place-items:center;transition:transform .3s}
 @media(hover:hover){.btn:hover .btn-i{transform:rotate(45deg)}}
@@ -62,9 +62,22 @@ a.cta span[style*="border-radius: 50%"]{border-radius:8px!important}
 .kp-c:hover{opacity:1}
 @media(prefers-reduced-motion:reduce){.kp-s.on i{animation:none;width:100%}}
 </style>
+<style>
+/* type system: Montserrat titles, Poppins body */
+body,button,input,select,textarea{font-family:Poppins,system-ui,sans-serif}
+[style*="font-family: Montserrat"]:not([style*="font-weight"]){font-weight:300}
+h1,h2{font-family:Montserrat,system-ui,sans-serif!important;font-weight:300!important;letter-spacing:-.025em!important}
+h2{font-size:clamp(34px,3.8vw,54px)!important;line-height:1.08!important}
+h1 i,h2 i,h3 i,p i,div i,span i{font-style:normal}
+h2 b,h2 strong{font-weight:500}
+/* plain CTA: text + arrow */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:0;min-height:44px;background:none!important;border-radius:0;color:inherit;text-decoration:none;font:500 16px Poppins,system-ui,sans-serif;-webkit-backdrop-filter:none;backdrop-filter:none;transform:none!important}
+.btn-i{width:auto;height:auto;background:none!important;color:inherit;border-radius:0;display:inline-block;transition:transform .3s}
+.btn:hover .btn-i{transform:translateX(4px)!important}
+</style>
 </head>
 <body>
-<div style="font-family: Jost, system-ui, sans-serif; color: #1F0E12; background: #F6F1EA; font-size: 17px; line-height: 1.6; overflow-x: clip">
+<div style="font-family: Poppins, system-ui, sans-serif; color: #1F0E12; background: #F6F1EA; font-size: 17px; line-height: 1.6; overflow-x: clip">
 
 <!-- HERO · full-bleed photo, centred headline, logo marquee (ref: Primero) -->
 <style>
@@ -102,7 +115,7 @@ a.cta span[style*="border-radius: 50%"]{border-radius:8px!important}
 <div class="hx-c">
 <h1>Berangkat dengan tenang, <span>pulang membawa cerita.</span></h1>
 <p>Umroh dan wisata halal dari Jakarta sejak 2011. Terbang bareng Qatar Airways, terdaftar resmi di Kemenag.</p>
-<div class="hx-b"><a class="btn" href="#jadwal">Lihat jadwal 2026–2027 <span class="btn-i"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"></path></svg></span></a><a class="hx-l" href="https://wa.me/6285210799836">Chat WhatsApp <span aria-hidden="true">→</span></a></div>
+<div class="hx-b"><a class="btn" href="#jadwal">Lihat jadwal 2026–2027 <span class="btn-i" aria-hidden="true">→</span></a></div>
 </div>
 <div class="hx-t"><small>Terdaftar dan diakui oleh</small><div class="hlm-v" role="img" aria-label="Kementerian Agama RI, Siskopatuh, 5 Pasti Umrah, TiMS, SAPUHI, KAN, dan Qatar Airways"><div class="hlm-t"><div class="hlm-g"><img class=sq src="/assets/logos/kemenag-w.webp" alt="Kementerian Agama RI"><img src="/assets/logos/siskopatuh-w.webp" alt="Siskopatuh"><img class=sq src="/assets/logos/5-pasti-umrah-w.webp" alt="5 Pasti Umrah"><img class=sq src="/assets/logos/tims-w.webp" alt="TiMS Certified"><img class=sq src="/assets/logos/sapuhi-w.webp" alt="SAPUHI"><img src="/assets/logos/kan-w.webp" alt="Komite Akreditasi Nasional"><img class="qa" src="/assets/logos/qatar-airways-white.svg" alt="Qatar Airways"></div><div class="hlm-g" aria-hidden="true"><img class=sq src="/assets/logos/kemenag-w.webp" alt="Kementerian Agama RI"><img src="/assets/logos/siskopatuh-w.webp" alt="Siskopatuh"><img class=sq src="/assets/logos/5-pasti-umrah-w.webp" alt="5 Pasti Umrah"><img class=sq src="/assets/logos/tims-w.webp" alt="TiMS Certified"><img class=sq src="/assets/logos/sapuhi-w.webp" alt="SAPUHI"><img src="/assets/logos/kan-w.webp" alt="Komite Akreditasi Nasional"><img class="qa" src="/assets/logos/qatar-airways-white.svg" alt="Qatar Airways"></div></div></div></div>
 </section>
@@ -114,7 +127,7 @@ a.cta span[style*="border-radius: 50%"]{border-radius:8px!important}
 <img class="flt px" src="/assets/img/doha.webp" alt="" style="position: absolute; right: 1.5%; top: 150px; width: 16%; max-width: 240px; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 16px">
 <div class="up" style="max-width: min(760px, 58vw); text-align: center; position: relative">
 <div style="font-size: 13px; letter-spacing: .3em; color: #7A1F31; font-weight: 500; padding-bottom: 22px">TENTANG BAROKAH MADINAH</div>
-<p style="margin: 0; font-family: 'Bodoni Moda', serif; font-size: clamp(32px, 4.3vw, 60px); line-height: 1.08; text-wrap: balance">Sejak 2011, <i style="color: #7A1F31">lebih dari 10.000 jamaah</i> sudah berangkat bersama kami. Izinnya resmi, terbangnya bareng Qatar Airways, timnya <i style="color: #7A1F31">amanah.</i></p>
+<p style="margin: 0; font-family: Montserrat, system-ui, sans-serif; font-size: clamp(32px, 4.3vw, 60px); line-height: 1.08; text-wrap: balance">Sejak 2011, <i style="color: #7A1F31">lebih dari 10.000 jamaah</i> sudah berangkat bersama kami. Izinnya resmi, terbangnya bareng Qatar Airways, timnya <i style="color: #7A1F31">amanah.</i></p>
 <div style="display: flex; gap: 28px; justify-content: center; flex-wrap: wrap; margin-top: 30px; font-size: 15px; font-weight: 500"><a href="/tentang-kami/">Cerita kami</a><a href="#jadwal">Lihat jadwal</a></div>
 </div>
 </section>
@@ -126,7 +139,7 @@ a.cta span[style*="border-radius: 50%"]{border-radius:8px!important}
 .st2-k{font-size:13px;letter-spacing:.3em;color:#7A1F31;margin:0 0 18px}
 .st2-h{margin:0 0 clamp(28px,4vh,48px);font-size:clamp(20px,1.8vw,24px);font-weight:400;line-height:1.35;max-width:22ch}
 .sal{list-style:none;margin:0;padding:0}
-.sa-n{display:block;width:100%;text-align:left;border:0;background:none;padding:6px 0;cursor:pointer;font:200 clamp(52px,6.4vw,92px)/1.05 Jost,system-ui,sans-serif;color:#CDBFB4;letter-spacing:-.01em;transition:color .5s}
+.sa-n{display:block;width:100%;text-align:left;border:0;background:none;padding:6px 0;cursor:pointer;font:200 clamp(52px,6.4vw,92px)/1.05 Poppins,system-ui,sans-serif;color:#CDBFB4;letter-spacing:-.01em;transition:color .5s}
 .sa.on .sa-n,.sa-n:hover{color:#1F0E12}
 .sa.on .sa-n{font-weight:300}
 .sa-d{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s cubic-bezier(.2,.8,.2,1)}
@@ -185,7 +198,7 @@ L.forEach((l,j)=>l.querySelector('.sa-n').addEventListener('click',()=>{const sp
 <section id="program" class="xs">
 <p class="xs-k">UMROH PLUS</p>
 <h2 class="xs-h">Satu ibadah, <b>satu kota lagi.</b></h2>
-<div class="xr" id="xr"><article class="xc on" tabindex="0"><img src="/assets/img/soetta.webp" alt="Rombongan Umroh plus Thaif di Soekarno-Hatta" loading="lazy"><div class="xc-c"><h3>THAIF</h3><div class="xc-d"><div><span class="xc-st">ADA JADWAL</span><p class="xc-t">Umroh + City Tour Thaif</p><p>Ibadah di Mekkah dan Madinah, lalu satu hari penuh di Thaif, kota sejuk di pegunungan.</p><small>4 keberangkatan · Jan–Mar 2027 · mulai Rp 32.999.999</small><a class="btn" href="#jadwal">Lihat jadwal <span class="btn-i"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"></path></svg></span></a></div></div></div></article><article class="xc" tabindex="0"><img src="/assets/img/quba.webp" alt="Rombongan Umroh plus Turki di Masjid Quba" loading="lazy"><div class="xc-c"><h3>TURKI</h3><div class="xc-d"><div><span class="xc-st">ADA JADWAL</span><p class="xc-t">Umroh + Turki</p><p>Dari Madinah lanjut ke Istanbul, menyusuri jejak sejarah Islam di kota dua benua.</p><small>15–25 Januari 2027 · mulai Rp 42.999.999</small><a class="btn" href="#jadwal">Lihat jadwal <span class="btn-i"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"></path></svg></span></a></div></div></div></article><article class="xc" tabindex="0"><img src="/assets/img/dubai.webp" alt="Rombongan Umroh plus Dubai di depan Burj Al Arab" loading="lazy"><div class="xc-c"><h3>DUBAI</h3><div class="xc-d"><div><span class="xc-st">TANYA JADWAL</span><p class="xc-t">Umroh + City Tour Dubai</p><p>Selesai ibadah di Mekkah, mampir dulu ke Dubai sebelum pulang ke Jakarta.</p><small>Terakhir berangkat Feb–Mar 2025</small><a class="btn" href="https://wa.me/6285210799836">Tanya jadwal <span class="btn-i"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"></path></svg></span></a></div></div></div></article><article class="xc" tabindex="0"><img src="/assets/img/doha.webp" alt="Rombongan Umroh plus Doha di Bandara Hamad" loading="lazy"><div class="xc-c"><h3>DOHA</h3><div class="xc-d"><div><span class="xc-st">TANYA JADWAL</span><p class="xc-t">Umroh + Doha</p><p>Transit di Doha jadi kesempatan untuk mengenal kotanya, bukan cuma menunggu di bandara.</p><small>Terakhir berangkat Februari 2025</small><a class="btn" href="https://wa.me/6285210799836">Tanya jadwal <span class="btn-i"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"></path></svg></span></a></div></div></div></article></div>
+<div class="xr" id="xr"><article class="xc on" tabindex="0"><img src="/assets/img/p-thaif.webp" alt="Lanskap pegunungan untuk program Umroh plus Thaif" loading="lazy"><div class="xc-c"><h3>THAIF</h3><div class="xc-d"><div><span class="xc-st">ADA JADWAL</span><p class="xc-t">Umroh + City Tour Thaif</p><p>Ibadah di Mekkah dan Madinah, lalu satu hari penuh di Thaif, kota sejuk di pegunungan.</p><small>4 keberangkatan · Jan–Mar 2027 · mulai Rp 32.999.999</small><a class="btn" href="#jadwal">Lihat jadwal <span class="btn-i" aria-hidden="true">→</span></a></div></div></div></article><article class="xc" tabindex="0"><img src="/assets/img/p-turki.webp" alt="Balon udara di Cappadocia, Turki" loading="lazy"><div class="xc-c"><h3>TURKI</h3><div class="xc-d"><div><span class="xc-st">ADA JADWAL</span><p class="xc-t">Umroh + Turki</p><p>Dari Madinah lanjut ke Istanbul, menyusuri jejak sejarah Islam di kota dua benua.</p><small>15–25 Januari 2027 · mulai Rp 42.999.999</small><a class="btn" href="#jadwal">Lihat jadwal <span class="btn-i" aria-hidden="true">→</span></a></div></div></div></article><article class="xc" tabindex="0"><img src="/assets/img/p-dubai.webp" alt="Burj Al Arab dan Palm Jumeirah, Dubai" loading="lazy"><div class="xc-c"><h3>DUBAI</h3><div class="xc-d"><div><span class="xc-st">TANYA JADWAL</span><p class="xc-t">Umroh + City Tour Dubai</p><p>Selesai ibadah di Mekkah, mampir dulu ke Dubai sebelum pulang ke Jakarta.</p><small>Terakhir berangkat Feb–Mar 2025</small><a class="btn" href="https://wa.me/6285210799836">Tanya jadwal <span class="btn-i" aria-hidden="true">→</span></a></div></div></div></article><article class="xc" tabindex="0"><img src="/assets/img/p-doha.webp" alt="Kawasan West Bay, Doha" loading="lazy"><div class="xc-c"><h3>DOHA</h3><div class="xc-d"><div><span class="xc-st">TANYA JADWAL</span><p class="xc-t">Umroh + Doha</p><p>Transit di Doha jadi kesempatan untuk mengenal kotanya, bukan cuma menunggu di bandara.</p><small>Terakhir berangkat Februari 2025</small><a class="btn" href="https://wa.me/6285210799836">Tanya jadwal <span class="btn-i" aria-hidden="true">→</span></a></div></div></div></article></div>
 <script>
 (()=>{const C=[...document.querySelectorAll('#xr .xc')];const set=c=>C.forEach(x=>x.classList.toggle('on',x===c));
 C.forEach(c=>{c.addEventListener('mouseenter',()=>{if(matchMedia('(hover:hover)').matches)set(c)});c.addEventListener('focus',()=>set(c));c.addEventListener('click',e=>{if(!c.classList.contains('on')){e.preventDefault();set(c)}})});})();
@@ -198,7 +211,7 @@ C.forEach(c=>{c.addEventListener('mouseenter',()=>{if(matchMedia('(hover:hover)'
 <h2 class="up" style="margin: 0; font-weight: 300; font-size: clamp(40px, 5.4vw, 76px); line-height: 1; letter-spacing: -.01em">Jadwal<br>keberangkatan</h2>
 <div style="max-width: 420px">
 <p style="margin: 0 0 18px; color: #CDBFB4; font-size: 16px">Semua program sudah all-in, terbang bareng Qatar Airways dari Jakarta. Pilih tanggal, cek itinerary-nya, lalu kunci kursi cukup dengan DP Rp1 juta.</p>
-<div id="flt" style="display: flex; gap: 8px; flex-wrap: wrap"><button type="button" data-f="all" aria-pressed="true" style="font: 500 14px Jost, sans-serif; padding: 10px 16px; min-height: 44px; border-radius: 999px; cursor: pointer; border: 1px solid rgba(246,241,234,.4); background: #F6F1EA; color: #1E0A10">Semua</button><button type="button" data-f="thn" aria-pressed="false" style="font: 500 14px Jost, sans-serif; padding: 10px 16px; min-height: 44px; border-radius: 999px; cursor: pointer; border: 1px solid rgba(246,241,234,.4); background: transparent; color: #F6F1EA">Akhir tahun</button><button type="button" data-f="plus" aria-pressed="false" style="font: 500 14px Jost, sans-serif; padding: 10px 16px; min-height: 44px; border-radius: 999px; cursor: pointer; border: 1px solid rgba(246,241,234,.4); background: transparent; color: #F6F1EA">Umroh plus</button><button type="button" data-f="ram" aria-pressed="false" style="font: 500 14px Jost, sans-serif; padding: 10px 16px; min-height: 44px; border-radius: 999px; cursor: pointer; border: 1px solid rgba(246,241,234,.4); background: transparent; color: #F6F1EA">Ramadhan & Syawal</button></div>
+<div id="flt" style="display: flex; gap: 8px; flex-wrap: wrap"><button type="button" data-f="all" aria-pressed="true" style="font: 500 14px Poppins, sans-serif; padding: 10px 16px; min-height: 44px; border-radius: 999px; cursor: pointer; border: 1px solid rgba(246,241,234,.4); background: #F6F1EA; color: #1E0A10">Semua</button><button type="button" data-f="thn" aria-pressed="false" style="font: 500 14px Poppins, sans-serif; padding: 10px 16px; min-height: 44px; border-radius: 999px; cursor: pointer; border: 1px solid rgba(246,241,234,.4); background: transparent; color: #F6F1EA">Akhir tahun</button><button type="button" data-f="plus" aria-pressed="false" style="font: 500 14px Poppins, sans-serif; padding: 10px 16px; min-height: 44px; border-radius: 999px; cursor: pointer; border: 1px solid rgba(246,241,234,.4); background: transparent; color: #F6F1EA">Umroh plus</button><button type="button" data-f="ram" aria-pressed="false" style="font: 500 14px Poppins, sans-serif; padding: 10px 16px; min-height: 44px; border-radius: 999px; cursor: pointer; border: 1px solid rgba(246,241,234,.4); background: transparent; color: #F6F1EA">Ramadhan & Syawal</button></div>
 </div>
 </div>
 <div class="cellg" id="rows" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid rgba(246,241,234,.16)"><div class="cell" data-k="thn" style="padding: 30px max(3vw, 18px); border-bottom: 1px solid rgba(246,241,234,.16); border-right: 1px solid rgba(246,241,234,.16)">
@@ -358,14 +371,14 @@ C.forEach(c=>{c.addEventListener('mouseenter',()=>{if(matchMedia('(hover:hover)'
 <!-- QATAR · marquee over expanding photo (ref: Columbus services) -->
 <section style="padding: clamp(80px, 9vw, 130px) 0 0; position: relative">
 <div aria-hidden="true" style="overflow: hidden; white-space: nowrap; position: relative; z-index: 2; pointer-events: none">
-<div class="mq" style="display: inline-block; font-family: 'Bodoni Moda', serif; font-size: clamp(56px, 9vw, 132px); line-height: 1; color: #7A1F31">Umroh · Haji · Wisata Halal · Tiket · Visa · Umroh · Haji · Wisata Halal · Tiket · Visa · </div>
+<div class="mq" style="display: inline-block; font-family: Montserrat, system-ui, sans-serif; font-size: clamp(56px, 9vw, 132px); line-height: 1; color: #7A1F31">Umroh · Haji · Wisata Halal · Tiket · Visa · Umroh · Haji · Wisata Halal · Tiket · Visa · </div>
 </div>
 <div class="grow" style="margin-top: -48px; position: relative; height: clamp(420px, 52vw, 680px); overflow: hidden">
 <img src="/assets/img/trophy.webp" alt="Plakat Top Supporting Agent Qatar Airways 2023–2024" style="width: 100%; height: 100%; object-fit: cover; object-position: center 40%; display: block">
 <div style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(30,10,16,.05) 40%, rgba(30,10,16,.86) 100%)"></div>
 <div class="qtx" style="position: absolute; right: calc(16% + 32px); bottom: calc(10% + 28px); max-width: min(440px, 52%); color: #FFFFFF">
 <img src="/assets/logos/qatar-airways-white.svg" alt="Qatar Airways" style="height: 46px; width: auto; display: block; margin-bottom: 18px"><div style="font-size: 12px; letter-spacing: .3em; color: #E5CC97; padding-bottom: 12px">TOP SUPPORTING AGENT · 2023–2024</div>
-<p style="margin: 0 0 12px; font-family: 'Bodoni Moda', serif; font-size: clamp(30px, 3.2vw, 44px); line-height: 1.05">Kursinya dialokasikan langsung oleh Qatar Airways.</p>
+<p style="margin: 0 0 12px; font-family: Montserrat, system-ui, sans-serif; font-size: clamp(30px, 3.2vw, 44px); line-height: 1.05">Kursinya dialokasikan langsung oleh Qatar Airways.</p>
 <p style="margin: 0; font-size: 15px; color: #EBDDD0">Sejak 2016 kami jadi agen prioritas GIT (Group Inclusive Tour). Hasilnya, jadwal lebih pasti dan transit di Doha tetap santai.</p>
 </div>
 </div>
@@ -375,7 +388,7 @@ C.forEach(c=>{c.addEventListener('mouseenter',()=>{if(matchMedia('(hover:hover)'
 <section style="background: #7A1F31; color: #F6F1EA">
 <div style="max-width: 1240px; margin: 0 auto; padding: clamp(56px, 6vw, 84px) max(5vw, 22px); display: flex; justify-content: space-between; align-items: center; gap: 32px; flex-wrap: wrap">
 <div style="max-width: 640px">
-<p style="margin: 0; font-family: 'Bodoni Moda', serif; font-size: clamp(34px, 4vw, 56px); line-height: 1.02">Niat sudah ada? Mulai dari <i style="color: #E5CC97">DP Rp1 juta.</i></p>
+<p style="margin: 0; font-family: Montserrat, system-ui, sans-serif; font-size: clamp(34px, 4vw, 56px); line-height: 1.02">Niat sudah ada? Mulai dari <i style="color: #E5CC97">DP Rp1 juta.</i></p>
 <p style="margin: 14px 0 0; color: #EBDDD0">Nama langsung tercatat, kursi dan harga ikut terkunci. Sisanya bisa dicicil pelan-pelan sampai H-45.</p>
 </div>
 <a class="cta" href="https://wa.me/6285210799836" style="background: #F6F1EA; color: #1E0A10; text-decoration: none; font-weight: 600; padding: 16px 28px; border-radius: 999px; min-height: 52px; display: inline-flex; align-items: center">Kunci kursi sekarang</a>
@@ -386,7 +399,7 @@ C.forEach(c=>{c.addEventListener('mouseenter',()=>{if(matchMedia('(hover:hover)'
 <section style="max-width: 1240px; margin: 0 auto; padding: clamp(80px, 9vw, 120px) max(5vw, 22px); display: flex; flex-wrap: wrap; gap: clamp(40px, 6vw, 96px)">
 <div class="up" style="flex: 1 1 380px">
 <div style="font-size: 13px; letter-spacing: .3em; color: #7A1F31; font-weight: 500; padding-bottom: 20px">KATA JAMAAH</div>
-<blockquote style="margin: 0; font-family: 'Bodoni Moda', serif; font-size: clamp(32px, 3.6vw, 48px); line-height: 1.08">“Nyaman. Hotelnya bintang 4 dan bintang 5, <i style="color: #7A1F31">dekat dari pelataran masjid.</i>”</blockquote>
+<blockquote style="margin: 0; font-family: Montserrat, system-ui, sans-serif; font-size: clamp(32px, 3.6vw, 48px); line-height: 1.08">“Nyaman. Hotelnya bintang 4 dan bintang 5, <i style="color: #7A1F31">dekat dari pelataran masjid.</i>”</blockquote>
 <div style="padding-top: 18px; color: #6E5B5E; font-size: 15px">Ibu Khomariah, jamaah Barokah Madinah</div>
 </div>
 <div id="faq" style="flex: 1 1 460px">
@@ -399,7 +412,7 @@ C.forEach(c=>{c.addEventListener('mouseenter',()=>{if(matchMedia('(hover:hover)'
 </section>
 
 <!-- FOOTER -->
-<footer style="background: #1E0A10; color: #CDBFB4; padding: 14px; font-family: Jost, system-ui, sans-serif">
+<footer style="background: #1E0A10; color: #CDBFB4; padding: 14px; font-family: Poppins, system-ui, sans-serif">
 <div style="padding: clamp(48px, 6vw, 80px) max(4vw, 22px) 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 36px; font-size: 15px">
 <div><div style="font-family: Amiri, serif; font-size: 28px; color: #E5CC97">بركة المدينة</div><div style="letter-spacing: .3em; font-size: 12px; color: #F6F1EA; padding-top: 6px">BAROKAH MADINAH</div><div style="padding-top: 10px">Tours &amp; Travel · sejak 2011</div></div>
 <div><div style="color: #F6F1EA; font-weight: 500; padding-bottom: 8px">Kantor pusat</div>PT Azza Barokah Madinah<br>Agnesia, Jl. Pemuda No. 73B<br>Pulo Gadung, Jakarta Timur 13220<br><a href="https://maps.google.com/?q=Barokah+Madinah+Tours+%26+Travel" style="color: #E5CC97">Buka di Google Maps</a></div>
@@ -411,7 +424,7 @@ C.forEach(c=>{c.addEventListener('mouseenter',()=>{if(matchMedia('(hover:hover)'
 .fmq-t{display:flex;width:max-content;animation:fmq 48s linear infinite}
 .mq:hover .fmq-t{animation-play-state:paused}
 .fmq-i{display:flex;align-items:center;gap:clamp(20px,3vw,48px);padding-right:clamp(20px,3vw,48px);white-space:nowrap;color:#E5CC97;line-height:1.05}
-.fmq-l{font-family:'Bodoni Moda',serif;font-weight:400;font-size:clamp(64px,13vw,210px);letter-spacing:-.02em}
+.fmq-l{font-family:Montserrat,system-ui,sans-serif;font-weight:400;font-size:clamp(64px,13vw,210px);letter-spacing:-.02em}
 .fmq-a{font-family:Amiri,serif;font-size:clamp(56px,11vw,180px);opacity:.55}
 .fmq-s{font-size:clamp(22px,3vw,44px);opacity:.5}
 @keyframes mq{to{transform:translateX(-50%)}}
@@ -421,14 +434,14 @@ C.forEach(c=>{c.addEventListener('mouseenter',()=>{if(matchMedia('(hover:hover)'
 <div style="padding: 14px max(4vw, 22px) 10px; font-size: 13px; color: #9C8A84">© 2026 PT Azza Barokah Madinah · Terakreditasi A Kementerian Agama RI</div>
 </footer>
 
-<a class="cta" href="https://wa.me/6285210799836" aria-label="Chat WhatsApp" style="position: fixed; right: 18px; bottom: 18px; z-index: 30; background: #F6F1EA; color: #1E0A10; text-decoration: none; font-weight: 600; font-size: 14px; padding: 6px 18px 6px 6px; border-radius: 999px; display: inline-flex; align-items: center; gap: 10px; min-height: 52px; box-shadow: 0 8px 28px rgba(30,10,16,.28)"><span style="width: 40px; height: 40px; border-radius: 50%; background: #1F7A4D; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"></path></svg></span>Tanya CS</a>
+
 </div>
 <script>
 const Q = '/assets/img/quba.webp', D = '/assets/img/dubai.webp', H = '/assets/img/doha.webp', S = '/assets/img/soetta.webp';
 
 const defs=[['all','Semua'],['thn','Akhir tahun'],['plus','Umroh plus'],['ram','Ramadhan & Syawal']];
 let cur='all';
-const fstyle=on=>'font: 500 14px Jost, sans-serif; padding: 10px 16px; min-height: 44px; border-radius: 999px; cursor: pointer; border: 1px solid rgba(246,241,234,.4); '+(on?'background: #F6F1EA; color: #1E0A10':'background: transparent; color: #F6F1EA');
+const fstyle=on=>'font: 500 14px Poppins, sans-serif; padding: 10px 16px; min-height: 44px; border-radius: 999px; cursor: pointer; border: 1px solid rgba(246,241,234,.4); '+(on?'background: #F6F1EA; color: #1E0A10':'background: transparent; color: #F6F1EA');
 
 
 function render(){
