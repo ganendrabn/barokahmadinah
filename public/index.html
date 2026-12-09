@@ -183,6 +183,13 @@ L.forEach((l,j)=>l.querySelector('.sa-n').addEventListener('click',()=>{const sp
 .xc:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,7,11,.05) 35%,rgba(20,7,11,.88) 100%);transition:background .6s}
 .xc.on:after{background:linear-gradient(180deg,rgba(20,7,11,.08) 15%,rgba(20,7,11,.55) 55%,rgba(20,7,11,.92) 100%)}
 .xc:focus-visible{box-shadow:0 0 0 3px #E5CC97}
+.xc-tz{position:absolute;z-index:1;top:clamp(18px,2vw,28px);left:clamp(22px,2.4vw,40px);display:flex;flex-direction:column;gap:4px;font-family:Poppins,system-ui,sans-serif;font-size:13px;color:rgba(255,255,255,.85);text-shadow:0 1px 8px rgba(0,0,0,.35);white-space:nowrap}
+.xc-tz span{display:flex;align-items:center;gap:8px}
+.xc-tz b{font-weight:500;color:#FFFFFF;font-variant-numeric:tabular-nums}
+.xc-tz i{width:6px;height:6px;border-radius:50%;background:#7BE495;box-shadow:0 0 0 3px rgba(123,228,149,.25)}
+@media(max-width:820px){.xc:not(.on) .xc-tz,.xc:not(.on):before{display:none}}
+.xc-tz span+span{padding-left:14px;color:rgba(255,255,255,.65)}
+.xc:before{content:'';position:absolute;z-index:1;inset:0 0 auto 0;height:120px;background:linear-gradient(180deg,rgba(20,7,11,.45),transparent);pointer-events:none}
 .xc-c{position:absolute;z-index:1;left:clamp(22px,2.4vw,40px);right:clamp(22px,2.4vw,40px);bottom:clamp(22px,2.4vw,36px);color:#FFFFFF}
 .xc h3{margin:0;font-family:Montserrat,system-ui,sans-serif;font-weight:500;font-size:clamp(28px,2.8vw,44px);letter-spacing:.04em;line-height:1;color:#F3E6D2;white-space:nowrap}
 .xc-d{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .7s cubic-bezier(.2,.8,.2,1),opacity .4s}
@@ -198,22 +205,36 @@ L.forEach((l,j)=>l.querySelector('.sa-n').addEventListener('click',()=>{const sp
 <section id="program" class="xs">
 <p class="xs-k">UMROH PLUS</p>
 <h2 class="xs-h">Satu ibadah, <b>satu kota lagi.</b></h2>
-<div class="xr" id="xr"><article class="xc on" tabindex="0"><img src="/assets/img/p-thaif.webp" alt="Lanskap pegunungan untuk program Umroh plus Thaif" loading="lazy"><div class="xc-c"><h3>THAIF</h3><div class="xc-d"><div><span class="xc-st">ADA JADWAL</span><p class="xc-t">Umroh + City Tour Thaif</p><p>Ibadah di Mekkah dan Madinah, lalu satu hari penuh di Thaif, kota sejuk di pegunungan.</p><small>4 keberangkatan · Jan–Mar 2027 · mulai Rp 32.999.999</small><a class="btn" href="#jadwal">Lihat jadwal <span class="btn-i" aria-hidden="true">→</span></a></div></div></div></article><article class="xc" tabindex="0"><img src="/assets/img/p-turki.webp" alt="Balon udara di Cappadocia, Turki" loading="lazy"><div class="xc-c"><h3>TURKI</h3><div class="xc-d"><div><span class="xc-st">ADA JADWAL</span><p class="xc-t">Umroh + Turki</p><p>Dari Madinah lanjut ke Istanbul, menyusuri jejak sejarah Islam di kota dua benua.</p><small>15–25 Januari 2027 · mulai Rp 42.999.999</small><a class="btn" href="#jadwal">Lihat jadwal <span class="btn-i" aria-hidden="true">→</span></a></div></div></div></article><article class="xc" tabindex="0"><img src="/assets/img/p-dubai.webp" alt="Burj Al Arab dan Palm Jumeirah, Dubai" loading="lazy"><div class="xc-c"><h3>DUBAI</h3><div class="xc-d"><div><span class="xc-st">TANYA JADWAL</span><p class="xc-t">Umroh + City Tour Dubai</p><p>Selesai ibadah di Mekkah, mampir dulu ke Dubai sebelum pulang ke Jakarta.</p><small>Terakhir berangkat Feb–Mar 2025</small><a class="btn" href="https://wa.me/6285210799836">Tanya jadwal <span class="btn-i" aria-hidden="true">→</span></a></div></div></div></article><article class="xc" tabindex="0"><img src="/assets/img/p-doha.webp" alt="Kawasan West Bay, Doha" loading="lazy"><div class="xc-c"><h3>DOHA</h3><div class="xc-d"><div><span class="xc-st">TANYA JADWAL</span><p class="xc-t">Umroh + Doha</p><p>Transit di Doha jadi kesempatan untuk mengenal kotanya, bukan cuma menunggu di bandara.</p><small>Terakhir berangkat Februari 2025</small><a class="btn" href="https://wa.me/6285210799836">Tanya jadwal <span class="btn-i" aria-hidden="true">→</span></a></div></div></div></article></div>
+<div class="xr" id="xr"><article class="xc on" tabindex="0"><img src="/assets/img/p-thaif.webp" alt="Lanskap pegunungan untuk program Umroh plus Thaif" loading="lazy"><div class="xc-tz" data-tz="Asia/Riyadh"><span><i></i>Thaif <b>--:--</b></span><span>Jakarta <b data-jkt>--:--</b></span></div><div class="xc-c"><h3>THAIF</h3><div class="xc-d"><div><span class="xc-st">ADA JADWAL</span><p class="xc-t">Umroh + City Tour Thaif</p><p>Ibadah di Mekkah dan Madinah, lalu satu hari penuh di Thaif, kota sejuk di pegunungan.</p><small>4 keberangkatan · Jan–Mar 2027 · mulai Rp 32.999.999</small><a class="btn" href="#jadwal">Lihat jadwal <span class="btn-i" aria-hidden="true">→</span></a></div></div></div></article><article class="xc" tabindex="0"><img src="/assets/img/p-turki.webp" alt="Balon udara di Cappadocia, Turki" loading="lazy"><div class="xc-tz" data-tz="Europe/Istanbul"><span><i></i>Istanbul <b>--:--</b></span><span>Jakarta <b data-jkt>--:--</b></span></div><div class="xc-c"><h3>TURKI</h3><div class="xc-d"><div><span class="xc-st">ADA JADWAL</span><p class="xc-t">Umroh + Turki</p><p>Dari Madinah lanjut ke Istanbul, menyusuri jejak sejarah Islam di kota dua benua.</p><small>15–25 Januari 2027 · mulai Rp 42.999.999</small><a class="btn" href="#jadwal">Lihat jadwal <span class="btn-i" aria-hidden="true">→</span></a></div></div></div></article><article class="xc" tabindex="0"><img src="/assets/img/p-dubai.webp" alt="Burj Al Arab dan Palm Jumeirah, Dubai" loading="lazy"><div class="xc-tz" data-tz="Asia/Dubai"><span><i></i>Dubai <b>--:--</b></span><span>Jakarta <b data-jkt>--:--</b></span></div><div class="xc-c"><h3>DUBAI</h3><div class="xc-d"><div><span class="xc-st">TANYA JADWAL</span><p class="xc-t">Umroh + City Tour Dubai</p><p>Selesai ibadah di Mekkah, mampir dulu ke Dubai sebelum pulang ke Jakarta.</p><small>Terakhir berangkat Feb–Mar 2025</small><a class="btn" href="https://wa.me/6285210799836">Tanya jadwal <span class="btn-i" aria-hidden="true">→</span></a></div></div></div></article><article class="xc" tabindex="0"><img src="/assets/img/p-doha.webp" alt="Kawasan West Bay, Doha" loading="lazy"><div class="xc-tz" data-tz="Asia/Qatar"><span><i></i>Doha <b>--:--</b></span><span>Jakarta <b data-jkt>--:--</b></span></div><div class="xc-c"><h3>DOHA</h3><div class="xc-d"><div><span class="xc-st">TANYA JADWAL</span><p class="xc-t">Umroh + Doha</p><p>Transit di Doha jadi kesempatan untuk mengenal kotanya, bukan cuma menunggu di bandara.</p><small>Terakhir berangkat Februari 2025</small><a class="btn" href="https://wa.me/6285210799836">Tanya jadwal <span class="btn-i" aria-hidden="true">→</span></a></div></div></div></article></div>
 <script>
 (()=>{const C=[...document.querySelectorAll('#xr .xc')];const set=c=>C.forEach(x=>x.classList.toggle('on',x===c));
+
+(()=>{const f=tz=>new Intl.DateTimeFormat('id-ID',{timeZone:tz,hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date()).replace('.',':');
+const tick=()=>document.querySelectorAll('.xc-tz').forEach(el=>{const b=el.querySelectorAll('b');b[0].textContent=f(el.dataset.tz);b[1].textContent=f('Asia/Jakarta')});tick();setInterval(tick,15000);})();
 C.forEach(c=>{c.addEventListener('mouseenter',()=>{if(matchMedia('(hover:hover)').matches)set(c)});c.addEventListener('focus',()=>set(c));c.addEventListener('click',e=>{if(!c.classList.contains('on')){e.preventDefault();set(c)}})});})();
 </script>
 </section>
 
 <!-- JADWAL · ruled 2-col cells (ref: Vita Featured Retreats) -->
 <section id="jadwal" style="background: #1E0A10; color: #F6F1EA">
-<div style="padding: clamp(72px, 8vw, 112px) max(5vw, 22px) 36px; display: flex; justify-content: space-between; align-items: flex-end; gap: 28px; flex-wrap: wrap">
+<div style="padding: clamp(72px, 8vw, 112px) max(5vw, 22px) clamp(28px, 3vw, 44px); display: flex; justify-content: space-between; align-items: flex-end; gap: 28px; flex-wrap: wrap">
 <h2 class="up" style="margin: 0; font-weight: 300; font-size: clamp(40px, 5.4vw, 76px); line-height: 1; letter-spacing: -.01em">Jadwal<br>keberangkatan</h2>
 <div style="max-width: 420px">
-<p style="margin: 0 0 18px; color: #CDBFB4; font-size: 16px">Semua program sudah all-in, terbang bareng Qatar Airways dari Jakarta. Pilih tanggal, cek itinerary-nya, lalu kunci kursi cukup dengan DP Rp1 juta.</p>
-<div id="flt" style="display: flex; gap: 8px; flex-wrap: wrap"><button type="button" data-f="all" aria-pressed="true" style="font: 500 14px Poppins, sans-serif; padding: 10px 16px; min-height: 44px; border-radius: 999px; cursor: pointer; border: 1px solid rgba(246,241,234,.4); background: #F6F1EA; color: #1E0A10">Semua</button><button type="button" data-f="thn" aria-pressed="false" style="font: 500 14px Poppins, sans-serif; padding: 10px 16px; min-height: 44px; border-radius: 999px; cursor: pointer; border: 1px solid rgba(246,241,234,.4); background: transparent; color: #F6F1EA">Akhir tahun</button><button type="button" data-f="plus" aria-pressed="false" style="font: 500 14px Poppins, sans-serif; padding: 10px 16px; min-height: 44px; border-radius: 999px; cursor: pointer; border: 1px solid rgba(246,241,234,.4); background: transparent; color: #F6F1EA">Umroh plus</button><button type="button" data-f="ram" aria-pressed="false" style="font: 500 14px Poppins, sans-serif; padding: 10px 16px; min-height: 44px; border-radius: 999px; cursor: pointer; border: 1px solid rgba(246,241,234,.4); background: transparent; color: #F6F1EA">Ramadhan & Syawal</button></div>
+<p style="margin: 0; color: #CDBFB4; font-size: 16px">Semua program sudah all-in, terbang bareng Qatar Airways dari Jakarta. Pilih tanggal, cek itinerary-nya, lalu kunci kursi cukup dengan DP Rp1 juta.</p>
+
 </div>
 </div>
+<div style="padding: 0 max(5vw, 22px)"><style>
+#flt{position:relative;display:flex;gap:clamp(22px,3vw,44px);min-width:0;overflow-x:auto;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#000 90%,transparent);mask:linear-gradient(90deg,#000 90%,transparent)}
+#flt::-webkit-scrollbar{display:none}
+#flt button{flex:none;background:none;border:0;padding:12px 0 14px;cursor:pointer;font:400 16px Poppins,system-ui,sans-serif;color:rgba(246,241,234,.5);transition:color .3s;white-space:nowrap}
+#flt button:hover{color:rgba(246,241,234,.85)}
+#flt button[aria-pressed="true"]{color:#F6F1EA}
+#flt sup{font-size:11px;margin-left:4px;color:#E5CC97;vertical-align:super}
+#flt .fl-u{position:absolute;left:0;bottom:0;height:2px;width:0;background:#E5CC97;transition:transform .5s cubic-bezier(.2,.8,.2,1),width .5s cubic-bezier(.2,.8,.2,1)}
+@media(min-width:861px){#flt{-webkit-mask:none;mask:none}}
+</style>
+<div id="flt" role="tablist" aria-label="Filter jadwal"><button type="button" data-f="all" aria-pressed="true">Semua</button><button type="button" data-f="thn" aria-pressed="false">Akhir tahun</button><button type="button" data-f="plus" aria-pressed="false">Umroh plus</button><button type="button" data-f="ram" aria-pressed="false">Ramadhan & Syawal</button><span class="fl-u" aria-hidden="true"></span></div></div>
 <div class="cellg" id="rows" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid rgba(246,241,234,.16)"><div class="cell" data-k="thn" style="padding: 30px max(3vw, 18px); border-bottom: 1px solid rgba(246,241,234,.16); border-right: 1px solid rgba(246,241,234,.16)">
 <div class="cellin" style="display: flex; gap: 26px; align-items: stretch">
 <div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 14px">
@@ -441,11 +462,13 @@ const Q = '/assets/img/quba.webp', D = '/assets/img/dubai.webp', H = '/assets/im
 
 const defs=[['all','Semua'],['thn','Akhir tahun'],['plus','Umroh plus'],['ram','Ramadhan & Syawal']];
 let cur='all';
-const fstyle=on=>'font: 500 14px Poppins, sans-serif; padding: 10px 16px; min-height: 44px; border-radius: 999px; cursor: pointer; border: 1px solid rgba(246,241,234,.4); '+(on?'background: #F6F1EA; color: #1E0A10':'background: transparent; color: #F6F1EA');
+const fstyle=on=>'';
 
 
+document.querySelectorAll('#flt button').forEach(b=>{const f=b.dataset.f,n=[...document.querySelectorAll('#rows .cell')].filter(c=>f==='all'?c.dataset.k!=='grp':c.dataset.k===f).length;b.insertAdjacentHTML('beforeend','<sup>'+n+'</sup>')});
+const flu=()=>{const b=document.querySelector('#flt button[aria-pressed="true"]'),u=document.querySelector('#flt .fl-u');if(b&&u){u.style.width=b.offsetWidth+'px';u.style.transform='translateX('+b.offsetLeft+'px)'}};addEventListener('resize',flu);
 function render(){
- document.querySelectorAll('#flt button').forEach(b=>{const on=b.dataset.f===cur;b.setAttribute('aria-pressed',on);b.style.cssText=fstyle(on);});
+ document.querySelectorAll('#flt button').forEach(b=>{const on=b.dataset.f===cur;b.setAttribute('aria-pressed',on);b.setAttribute('aria-selected',on);});requestAnimationFrame(flu);
  document.querySelectorAll('#rows .cell').forEach(c=>{const k=c.dataset.k;c.style.display=(cur==='all'||k===cur||k==='grp')?'':'none';});
 }
 document.getElementById('flt').addEventListener('click',e=>{const b=e.target.closest('button[data-f]');if(b){cur=b.dataset.f;render();}});
