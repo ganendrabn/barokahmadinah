@@ -151,10 +151,23 @@ body{margin:0;background:#F6F1EA}*{box-sizing:border-box}a{color:#7A1F31}a:hover
 </div>
 <div style="padding: 12px 4px 0; font-size: 14px; color: #6E5B5E">Terakhir berangkat Februari 2025</div>
 </a></div>
-<div style="display: flex; justify-content: center; gap: 10px; padding-top: 22px">
-<button id="prev" aria-label="Program sebelumnya" style="width: 48px; height: 48px; border-radius: 50%; border: 1px solid #1F0E12; background: transparent; cursor: pointer; display: inline-flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1F0E12" stroke-width="1.6"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></button>
-<button id="next" aria-label="Program berikutnya" style="width: 48px; height: 48px; border-radius: 50%; border: 1px solid #1F0E12; background: transparent; cursor: pointer; display: inline-flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1F0E12" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
-</div>
+<style>
+.kp{width:min(640px,82vw);margin:26px auto 0;display:flex;align-items:center;gap:14px;color:#1F0E12}
+.kp-b{flex:1;display:flex;gap:8px}
+.kp-s{flex:1 1 0;height:24px;position:relative;border:0;background:none;padding:0;cursor:pointer;transition:flex-grow .7s cubic-bezier(.2,.8,.2,1)}
+.kp-s:before,.kp-s i{content:'';position:absolute;left:0;top:50%;height:1px}
+.kp-s:before{right:0;background:rgba(31,14,18,.2)}
+.kp-s i{width:0;background:#1F0E12}
+.kp-s.on{flex-grow:4}
+.kp-s.on i{animation:kpf 6s linear forwards}
+.kp.paused .kp-s.on i{animation-play-state:paused}
+@keyframes kpf{to{width:100%}}
+.kp-c{flex:none;width:34px;height:34px;display:grid;place-items:center;border:0;background:none;color:inherit;cursor:pointer;opacity:.7;transition:opacity .25s,transform .25s}
+.kp-c:hover{opacity:1}#prev.kp-c:hover{transform:translateX(-3px)}#next.kp-c:hover{transform:translateX(3px)}
+@media(prefers-reduced-motion:reduce){.kp-s.on i{animation:none;width:100%}}
+</style>
+<div class="kp" id="kp"><button class="kp-c" id="prev" aria-label="Program sebelumnya"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="kp-b" id="kpb"></div><button class="kp-c" id="next" aria-label="Program berikutnya"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div
+>
 </section>
 
 <!-- JADWAL · ruled 2-col cells (ref: Vita Featured Retreats) -->
@@ -403,9 +416,21 @@ function render(){
 }
 document.getElementById('flt').addEventListener('click',e=>{const b=e.target.closest('button[data-f]');if(b){cur=b.dataset.f;render();}});
 render();
-const go=d=>trk.scrollBy({left:d*Math.min(658,trk.clientWidth*0.84),behavior:'smooth'});
-document.getElementById('prev').addEventListener('click',()=>go(-1));
-document.getElementById('next').addEventListener('click',()=>go(1));
+// Kino-style segmented progress: active segment grows and fills, then advances
+const cards=[...trk.querySelectorAll('.cf')],kp=document.getElementById('kp'),kpb=document.getElementById('kpb');
+const segs=cards.map((c,i)=>{const b=document.createElement('button');b.className='kp-s';b.type='button';b.setAttribute('aria-label','Program '+(i+1));b.innerHTML='<i></i>';b.addEventListener('click',()=>goTo(i));kpb.appendChild(b);b.querySelector('i').addEventListener('animationend',()=>goTo((act+1)%cards.length));return b;});
+let act=-1;
+const goTo=i=>{i=(i+cards.length)%cards.length;const c=cards[i];trk.scrollTo({left:c.offsetLeft-(trk.clientWidth-c.offsetWidth)/2,behavior:'smooth'});setAct(i);};
+const setAct=i=>{if(i===act)return;act=i;segs.forEach((s,j)=>{s.classList.toggle('on',j===i);const f=s.querySelector('i');f.style.animation='none';void f.offsetWidth;f.style.animation='';});};
+const nearest=()=>{const mid=trk.scrollLeft+trk.clientWidth/2;let b=0,d=1e9;cards.forEach((c,i)=>{const x=Math.abs(c.offsetLeft+c.offsetWidth/2-mid);if(x<d){d=x;b=i}});return b;};
+let st;trk.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>setAct(nearest()),120);},{passive:true});
+document.getElementById('prev').addEventListener('click',()=>goTo(act-1));
+document.getElementById('next').addEventListener('click',()=>goTo(act+1));
+const pause=on=>kp.classList.toggle('paused',on);let hov=false,vis=false;
+[trk,kp].forEach(el=>{el.addEventListener('mouseenter',()=>{hov=true;pause(true)});el.addEventListener('mouseleave',()=>{hov=false;pause(!vis)});});
+trk.addEventListener('touchstart',()=>pause(true),{passive:true});trk.addEventListener('touchend',()=>setTimeout(()=>pause(hov||!vis),1500),{passive:true});
+new IntersectionObserver(es=>{vis=es[0].isIntersecting;pause(hov||!vis);},{threshold:.35}).observe(trk);
+pause(true);setAct(0);
 // start slider on first card centred
 requestAnimationFrame(()=>{trk.scrollLeft=0;});
 </script>
