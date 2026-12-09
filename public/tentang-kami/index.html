@@ -66,17 +66,44 @@ body{margin:0;background:#F6F1EA}*{box-sizing:border-box}a{color:#7A1F31}a:hover
 </section>
 
 <!-- PERJALANAN -->
+<!-- TIMELINE · sticky year + progress line (ref: Aeruk) -->
+<style>
+.tlw{max-width:1320px;margin:0 auto;padding:clamp(80px,9vw,140px) max(4vw,22px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px)}
+.tl-l{position:sticky;top:clamp(90px,14vh,140px);align-self:start}
+.tl-k{font-size:13px;letter-spacing:.3em;color:#CDBFB4;margin:0 0 22px}
+.tl-h{margin:0;font-weight:300;font-size:clamp(40px,4.6vw,68px);line-height:1}
+.tl-h i{font-family:'Bodoni Moda',serif;color:#E5CC97}
+.tl-y{margin:clamp(40px,7vh,72px) 0 0;font-family:'Bodoni Moda',serif;font-size:clamp(84px,11vw,168px);line-height:.9;color:#E5CC97;letter-spacing:-.02em;transition:opacity .25s}
+.tl-y.sw{opacity:0}
+.tl-r{position:relative;list-style:none;margin:0;padding:0 0 0 44px}
+.tl-r:before,.tl-bar{content:'';position:absolute;left:5px;top:10px;width:1px}
+.tl-r:before{bottom:10px;background:rgba(246,241,234,.18)}
+.tl-bar{height:0;background:#E5CC97}
+.ti{position:relative;padding:0 0 clamp(64px,9vh,110px)}
+.ti:last-child{padding-bottom:0}
+.ti:before{content:'';position:absolute;left:-44px;top:6px;width:11px;height:11px;border-radius:50%;border:1px solid rgba(246,241,234,.45);background:#1E0A10;transition:background .3s,border-color .3s}
+.ti.past:before{background:#E5CC97;border-color:#E5CC97}
+.ti-m{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:#9C8A84}
+.ti-d{color:#F6F1EA;transition:color .3s}
+.ti.on .ti-d{color:#E5CC97}
+.ti h3{margin:12px 0 0;font-weight:400;font-size:clamp(28px,2.8vw,40px);line-height:1.1;color:#F6F1EA}
+.ti-s{margin-top:10px;font-size:16px;color:#EBDDD0}
+.ti p{margin:12px 0 0;max-width:52ch;color:#B8A8A2;font-size:17px;line-height:1.6}
+@media(max-width:820px){.tlw{grid-template-columns:minmax(0,1fr)}.tl-l{position:static}.tl-y{display:none}.tl-r{padding-left:32px}.ti:before{left:-32px}}
+</style>
 <section style="background: #1E0A10; color: #F6F1EA">
-<div style="max-width: 1320px; margin: 0 auto; padding: clamp(72px, 9vw, 120px) max(4vw, 22px)">
-<h2 class="up" style="margin: 0 0 40px; font-weight: 300; font-size: clamp(40px, 5.4vw, 76px); line-height: 1">Perjalanan kami</h2>
-<div style="border-top: 1px solid rgba(246,241,234,.18)">
-<div class="tl" style="display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 32px; padding: 28px 0; border-bottom: 1px solid rgba(246,241,234,.18)"><div style="font-family: 'Bodoni Moda', serif; font-size: 44px; line-height: 1; color: #E5CC97">2011</div><div><div style="font-size: 21px; font-weight: 500">Berdiri di Jakarta Timur</div><p style="margin: 6px 0 0; color: #CDBFB4; max-width: 640px">Mulai melayani umroh dan wisata halal, masih dari rumah.</p></div></div>
-<div class="tl" style="display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 32px; padding: 28px 0; border-bottom: 1px solid rgba(246,241,234,.18)"><div style="font-family: 'Bodoni Moda', serif; font-size: 44px; line-height: 1; color: #E5CC97">2016</div><div><div style="font-size: 21px; font-weight: 500">Agen prioritas Qatar Airways</div><p style="margin: 6px 0 0; color: #CDBFB4; max-width: 640px">Mulai dipercaya pegang tiket Group Inclusive Tour (GIT), kursi pesawat yang memang disiapkan khusus untuk rombongan.</p></div></div>
-<div class="tl" style="display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 32px; padding: 28px 0; border-bottom: 1px solid rgba(246,241,234,.18)"><div style="font-family: 'Bodoni Moda', serif; font-size: 44px; line-height: 1; color: #E5CC97">2019</div><div><div style="font-size: 21px; font-weight: 500">Kantor di Gedung Agnesia</div><p style="margin: 6px 0 0; color: #CDBFB4; max-width: 640px">Pindah ke kantor sendiri di Jl. Pemuda No. 73B, Pulo Gadung. Jamaah jadi bisa datang dan ngobrol langsung.</p></div></div>
-<div class="tl" style="display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 32px; padding: 28px 0; border-bottom: 1px solid rgba(246,241,234,.18)"><div style="font-family: 'Bodoni Moda', serif; font-size: 44px; line-height: 1; color: #E5CC97">2023–24</div><div><div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap"><span style="font-size: 21px; font-weight: 500">Top Supporting Agent</span><img src="/assets/logos/qatar-airways-white.svg" alt="Qatar Airways" style="height: 26px; width: auto"></div><p style="margin: 6px 0 0; color: #CDBFB4; max-width: 640px">Penghargaan dari Qatar Airways untuk periode 2023–2024.</p></div></div>
-<div class="tl" style="display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 32px; padding: 28px 0; border-bottom: 1px solid rgba(246,241,234,.18)"><div style="font-family: 'Bodoni Moda', serif; font-size: 44px; line-height: 1; color: #E5CC97">Hari ini</div><div><div style="font-size: 21px; font-weight: 500">10.000+ jamaah, 10+ kota</div><p style="margin: 6px 0 0; color: #CDBFB4; max-width: 640px">Lebih dari 10.000 jamaah umroh, 5.000 traveler wisata halal, dan jaringan agen di lebih dari 10 kota.</p></div></div>
+<div class="tlw" id="tlw">
+<div class="tl-l"><p class="tl-k">PERJALANAN KAMI</p><h2 class="tl-h">Lima belas tahun,<br><i>pelan-pelan.</i></h2><div class="tl-y" id="tly">2011</div></div>
+<ol class="tl-r" id="tlr"><span class="tl-bar" id="tlbar"></span><li class="ti" data-y="2011"><div class="ti-m"><span class="ti-d">2011</span><span>Awal</span><span>Jakarta Timur</span></div><h3>Berdiri di Jakarta Timur</h3><p>Mulai melayani umroh dan wisata halal, masih dari rumah.</p></li><li class="ti" data-y="2016"><div class="ti-m"><span class="ti-d">2016</span><span>Kemitraan</span><span>Qatar Airways</span></div><h3>Agen prioritas Qatar Airways</h3><div class="ti-s">Group Inclusive Tour (GIT)</div><p>Mulai dipercaya pegang tiket GIT, kursi pesawat yang memang disiapkan khusus untuk rombongan.</p></li><li class="ti" data-y="2019"><div class="ti-m"><span class="ti-d">2019</span><span>Kantor</span><span>Pulo Gadung</span></div><h3>Kantor di Gedung Agnesia</h3><div class="ti-s">Jl. Pemuda No. 73B</div><p>Pindah ke kantor sendiri. Jamaah jadi bisa datang dan ngobrol langsung.</p></li><li class="ti" data-y="2023"><div class="ti-m"><span class="ti-d">2023–2024</span><span>Penghargaan</span><span>Qatar Airways</span></div><h3>Top Supporting Agent</h3><div class="ti-s"><img src="/assets/logos/qatar-airways-white.svg" alt="Qatar Airways" style="height:22px;width:auto;vertical-align:middle"></div><p>Penghargaan dari Qatar Airways untuk periode 2023–2024.</p></li><li class="ti" data-y="Kini"><div class="ti-m"><span class="ti-d">Hari ini</span><span>Sekarang</span><span>Indonesia</span></div><h3>10.000+ jamaah, 10+ kota</h3><p>Lebih dari 10.000 jamaah umroh, 5.000 traveler wisata halal, dan jaringan agen di lebih dari 10 kota.</p></li></ol>
 </div>
-</div>
+<script>
+(()=>{const R=document.getElementById('tlr'),bar=document.getElementById('tlbar'),Y=document.getElementById('tly'),T=[...R.querySelectorAll('.ti')];let cur=-1;
+const up=()=>{const mid=innerHeight*.5,rr=R.getBoundingClientRect();let a=0;T.forEach((t,i)=>{const top=t.getBoundingClientRect().top;if(top<mid)a=i;t.classList.toggle('past',top<mid)});
+ T.forEach((t,i)=>t.classList.toggle('on',i===a));
+ const last=T[T.length-1].getBoundingClientRect().top-rr.top+6;bar.style.height=Math.max(0,Math.min(last,mid-rr.top-4))+'px';
+ if(a!==cur){cur=a;Y.classList.add('sw');setTimeout(()=>{Y.textContent=T[a].dataset.y;Y.classList.remove('sw')},180)}};
+addEventListener('scroll',()=>requestAnimationFrame(up),{passive:true});addEventListener('resize',up);up();})();
+</script>
 </section>
 
 <!-- LEGALITAS -->
@@ -85,8 +112,8 @@ body{margin:0;background:#F6F1EA}*{box-sizing:border-box}a{color:#7A1F31}a:hover
 <h2 class="up" style="margin: 0; font-family: 'Bodoni Moda', serif; font-weight: 400; font-size: clamp(38px, 4.6vw, 64px); line-height: 1.02; max-width: 640px">Resmi, terdaftar, <i style="color: #7A1F31">bisa dicek.</i></h2>
 <p style="margin: 0; max-width: 420px; color: #4E3B3F">Sebelum transfer DP ke travel mana pun, cek dulu izinnya. Punya kami bisa dilihat di sini.</p>
 </div>
-<div style="margin-top: 40px; background: #FFFFFF; border-radius: 20px; padding: clamp(20px, 3vw, 36px); overflow-x: auto">
-<img src="/assets/logos/sertifikasi-strip.webp" alt="Siskopatuh, 5 Pasti Umrah, Kementerian Agama RI, TiMS Certified, SAPUHI, Komite Akreditasi Nasional" style="display: block; width: 100%; min-width: 640px; height: auto">
+<div style="margin-top: 40px; background: #FFFFFF; border-radius: 20px; padding: clamp(28px, 4vw, 48px) clamp(24px, 4vw, 56px)">
+<style>.lg{display:flex;align-items:center;justify-content:space-around;gap:clamp(20px,4vw,56px);flex-wrap:wrap}.lg img{height:clamp(40px,4.4vw,56px);width:auto;display:block}.lg img.sq{height:clamp(58px,6.4vw,82px)}@media(max-width:600px){.lg{justify-content:center;gap:22px 28px}.lg img{height:40px}.lg img.sq{height:58px}}</style><div class="lg"><img class="sq" src="/assets/logos/kemenag.webp" alt="Kementerian Agama RI" loading="lazy"><img src="/assets/logos/siskopatuh.webp" alt="Siskopatuh" loading="lazy"><img class="sq" src="/assets/logos/5-pasti-umrah.webp" alt="5 Pasti Umrah" loading="lazy"><img class="sq" src="/assets/logos/sapuhi.webp" alt="SAPUHI" loading="lazy"><img src="/assets/logos/kan.webp" alt="Komite Akreditasi Nasional" loading="lazy"></div>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0 40px; margin-top: 32px">
 <div style="border-top: 1px solid #1F0E12; padding: 18px 0"><div style="font-weight: 500; font-size: 18px">Akreditasi A Kementerian Agama</div><div style="color: #6E5B5E; font-size: 15px">Penyelenggara Perjalanan Ibadah Umrah (PPIU) · No. izin [nomor PPIU]</div></div>
